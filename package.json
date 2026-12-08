@@ -1,0 +1,27 @@
+{
+  "name": "facetime-ai-agent",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "workspaces": ["adapter", "bridge"],
+  "scripts": {
+    "configure": "bun run scripts/configure.ts",
+    "auth:login": "bun run scripts/auth.ts login",
+    "auth:status": "bun run scripts/auth.ts status",
+    "doctor:voice": "bun run scripts/doctor-voice.ts",
+    "start": "bun run adapter/src/main.ts",
+    "bridge": "bun run scripts/start-bridge.ts",
+    "doctor": "bun run adapter/scripts/doctor.ts",
+    "doctor:tools": "bun run adapter/scripts/doctor-tools.ts",
+    "test": "bun test adapter/test scripts/test && bun run --cwd bridge test",
+    "check": "bun run test && bun run typecheck",
+    "typecheck": "tsc --noEmit -p adapter/tsconfig.json && tsc --noEmit -p scripts/tsconfig.json",
+    "native:build": "swift build --package-path bridge/native -c release --product facetime-bridge",
+    "native:install": "zsh scripts/install-native.sh",
+    "services:preview": "bun run scripts/services.ts preview",
+    "services:install": "bun run scripts/services.ts install",
+    "services:stop": "bun run scripts/services.ts stop"
+  },
+  "devDependencies": { "@types/bun": "latest", "typescript": "^5.9.2" },
+  "engines": { "bun": ">=1.2.0" }
+}
