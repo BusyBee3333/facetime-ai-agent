@@ -10,7 +10,7 @@
     "check": "bun test && bunx tsc --noEmit"
   },
   "dependencies": {
-    "facetime-bridge": "file:../bridge",
+    "facetime-bridge": "workspace:*",
     "ws": "^8.18.0"
   },
   "devDependencies": {

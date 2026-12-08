@@ -13,7 +13,7 @@
       "name": "facetime-ai-agent-adapter",
       "version": "1.0.0",
       "dependencies": {
-        "facetime-bridge": "file:../bridge",
+        "facetime-bridge": "workspace:*",
         "ws": "^8.18.0",
       },
       "devDependencies": {
