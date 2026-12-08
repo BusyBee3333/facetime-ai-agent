@@ -9,6 +9,7 @@ let executable = "";
 let compileExitCode = -1;
 let compileStderr = "";
 
+// A clean macOS runner must compile the SDK module cache as well as the fixture.
 beforeAll(async () => {
   temporary = await mkdtemp(join(tmpdir(), "facetime-bridge-native-tests-"));
   executable = join(temporary, "authorization-tests");
@@ -32,11 +33,11 @@ beforeAll(async () => {
       "-o",
       executable,
     ],
-    { stdout: "pipe", stderr: "pipe" },
+    { stdout: "pipe", stderr: "pipe", timeout: 170_000 },
   );
   compileExitCode = compile.exitCode;
   compileStderr = compile.stderr.toString();
-});
+}, 180_000);
 
 afterAll(async () => {
   if (temporary) await rm(temporary, { recursive: true, force: true });
@@ -48,7 +49,7 @@ describe("native caller authorization", () => {
     const result = Bun.spawnSync([executable, "--discovery-test"], { stdout: "pipe", stderr: "pipe", timeout: 20_000 });
     expect(result.exitCode, result.stderr.toString()).toBe(0);
     expect(result.stdout.toString()).toContain("late application discovery passed");
-  });
+  }, 25_000);
   test("compiles the native authorization fixture", () => {
     expect(compileExitCode, compileStderr).toBe(0);
   });
