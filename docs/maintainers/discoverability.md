@@ -10,7 +10,7 @@ Researched December 8, 2026 UTC (December 7 in US Eastern time).
 
 **Main promise:** Call your Codex agent from your iPhone.
 
-The name states the calling channel and the product category. The title and opening paragraph add the more broadly searched ChatGPT/iPhone/voice language while identifying Codex, OAuth and the required Mac host. FaceTimeAgent remains the project nickname. This is a relevance-based editorial choice, not a claim that the repository name itself has the highest search volume.
+The name states the calling channel and the product category. The title and opening paragraph add the more broadly searched ChatGPT/iPhone/voice language while identifying Codex, OAuth and the required Mac host. This is a relevance-based editorial choice, not a claim that the repository name itself has the highest search volume.
 
 ## Google search-interest evidence
 
@@ -54,6 +54,6 @@ These establish adjacent positioning and naming overlap, not comparative perform
 - Put setup, OAuth, troubleshooting and verified behavior one click from the introduction.
 - Show the real build status and license. Use labeled example requests rather than an invented demo or testimonial.
 - Add relevant [GitHub topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics), a direct setup homepage link, and a structured setup-help issue form.
-- Preserve existing service labels, local configuration and runtime paths when renaming the public listing.
+- Document runtime identity changes in the upgrade guide and protect existing installations from an accidental second receiver.
 
 No ranking, traffic, star count or conversion improvement has been established by making these changes. Evaluate actual referral/search traffic and successful setups after publication; do not report search-result counts or GitHub stars as keyword volume.

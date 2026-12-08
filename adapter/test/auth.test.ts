@@ -13,7 +13,7 @@ afterEach(() => {
   if (dir) rmSync(dir, { recursive: true, force: true }); dir = undefined;
 });
 function cache(seconds: number, mode = "chatgpt"): string {
-  dir ??= mkdtempSync(join(tmpdir(), "FaceTimeAgent-oauth-test-"));
+  dir ??= mkdtempSync(join(tmpdir(), "facetime-oauth-test-"));
   const token = `fixture.${Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + seconds })).toString("base64url")}.not-a-real-signature`;
   process.env.CODEX_AUTH_PATH = join(dir, "auth.json");
   process.env.CODEX_OAUTH_MIN_VALIDITY_SECS = "3600";

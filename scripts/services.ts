@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { labels, launchAgents } from "./launch-agents";
+import { assertSocketAvailable } from "./socket-guard";
 
 const command = process.argv[2];
 if (!["preview", "install", "stop"].includes(command)) throw new Error("Use preview, install, or stop.");
@@ -17,6 +18,8 @@ if (command === "preview") {
   if (command === "install") {
     const env = join(root, ".env");
     if (!existsSync(env) || (statSync(env).mode & 0o077) !== 0) throw new Error("Create .env and chmod 600 .env first.");
+    const socket = process.env.FACETIME_BRIDGE_SOCKET || join(homedir(), ".facetime-bridge/bridge.sock");
+    await assertSocketAvailable(socket);
     // Refuse collisions with an existing installation, including the original
     // private deployment. No implicit stop, overwrite or service takeover.
     for (const label of labels) {

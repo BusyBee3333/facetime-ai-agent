@@ -7,11 +7,21 @@
 [![macOS 15+](https://img.shields.io/badge/host-macOS%2015%2B-black.svg)](docs/setup.md)
 [![ChatGPT OAuth](https://img.shields.io/badge/auth-ChatGPT%20OAuth-008060.svg)](docs/oauth.md)
 
-FaceTime AI Agent (FaceTimeAgent) is an open-source **AI voice agent for iPhone callers**, hosted on your Mac. It connects **FaceTime Audio → OpenAI Realtime → Codex**, using your own **ChatGPT/Codex OAuth sign-in**. Speak to your agent, give it work in your project, and hear the result through the call.
+FaceTime AI Agent is an open-source **AI voice agent for iPhone callers**, hosted on your Mac. It connects **FaceTime Audio → OpenAI Realtime → Codex**, using your own **ChatGPT/Codex OAuth sign-in**. Speak to your agent, give it work in your project, and hear the result through the call.
 
 **[Set up your agent →](docs/setup.md)** · [OAuth guide](docs/oauth.md) · [Fix a calling problem](docs/troubleshooting.md) · [What is verified](docs/verification.md)
 
 > **You need a Mac to receive the call.** Your iPhone uses FaceTime Audio; the receiver, audio routing and Codex agent run on macOS. OAuth is the default, with no separate API key required for that route. Account access must pass the included voice diagnostic.
+
+## Let your agent set it up
+
+Give an agent with terminal access to your Mac this message:
+
+> Set up https://github.com/BusyBee3333/facetime-ai-agent on my Mac so I can call my Codex agent from my iPhone. Read AGENTS.md and follow docs/agent-setup.md, including missing prerequisites. Ask me for my caller number and any sign-in or macOS approval you need. Continue through a verified two-way call and a completed Codex task.
+
+The [agent setup runbook](docs/agent-setup.md) starts from a Mac without Homebrew, Bun or Codex. Your agent handles installation, configuration and diagnostics; you provide your own accounts, authorize OS prompts and make the test call. A cloud-only agent needs an authorized connection to the Mac or a handoff to a local agent.
+
+**Agents: start with [AGENTS.md](AGENTS.md), then [the complete setup runbook](docs/agent-setup.md).** The first check, `/bin/zsh scripts/prerequisites.sh`, does not require Bun.
 
 ## What can you do over a call?
 
@@ -44,11 +54,11 @@ flowchart LR
 - Keep tasks in normal Codex history; hear a result only when the task actually completes.
 - Use your existing ChatGPT sign-in without pasting OAuth tokens into this project.
 
-The original deployment has handled real incoming calls, two-way speech and completed Codex work. The portable release passed 53 tests, type checks and a native macOS build; its OAuth voice and Codex task diagnostics were also exercised live. See [verification and known limitations](docs/verification.md) for the evidence boundary and startup issues.
+The original deployment has handled real incoming calls, two-way speech and completed Codex work. The portable release passed automated tests, type checks and a native macOS build; its OAuth voice and Codex task diagnostics were also exercised live. See [verification and known limitations](docs/verification.md) for the evidence boundary and startup issues.
 
 ## Quick start: configure your AI voice agent
 
-You need a Mac with FaceTime signed in, a calling device, [Bun](https://bun.sh), Xcode command-line tools with Swift 6.1 or newer, [Homebrew](https://brew.sh), and [Codex](https://learn.chatgpt.com/docs/quickstart). The native package targets macOS 15+, but FaceTime UI compatibility must be checked on your macOS version.
+You need a Mac with FaceTime signed in, a calling device, [Bun 1.3.10+](https://bun.sh), Xcode command-line tools with Swift 6.1 or newer, [Homebrew](https://brew.sh), and [Codex](https://learn.chatgpt.com/docs/quickstart). The native package targets macOS 15+, but FaceTime UI compatibility must be checked on your macOS version.
 
 ```bash
 git clone https://github.com/BusyBee3333/facetime-ai-agent.git
@@ -110,6 +120,7 @@ Follow the [troubleshooting guide](docs/troubleshooting.md) in order: FaceTime r
 
 | Guide | Covers |
 |---|---|
+| [Agent-led setup from scratch](docs/agent-setup.md) | Host access, missing dependencies, sign-in, configuration and verified calls |
 | [Mac setup](docs/setup.md) | Drivers, signed receiver, FaceTime settings, launch agents and first call |
 | [ChatGPT/Codex OAuth](docs/oauth.md) | Login cache, refresh, account access and credential handling |
 | [Configuration](docs/configuration.md) | Models, voice, project, tools, sandbox and caller identity |
@@ -142,7 +153,7 @@ bun run native:build
 
 The tests use fixtures and local servers; these commands do not install services or place calls. `native:build` only builds into the ignored Swift build directory. Tests and builds are also configured in GitHub Actions on macOS.
 
-**Existing users:** the repository was previously named `facetime-ai-agent`. Existing checkout folders, package names, service labels and log paths remain compatible. To update the remote URL in an existing checkout:
+**Existing users:** read the [upgrade notes](docs/upgrading.md) before replacing an existing receiver or starting a second installation. To update your checkout’s remote URL:
 
 ```bash
 git remote set-url origin https://github.com/BusyBee3333/facetime-ai-agent.git

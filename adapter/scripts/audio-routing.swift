@@ -22,7 +22,7 @@ func text(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector) -> S
 for process in ids(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyProcessObjectList) {
     let bundle = text(process, kAudioProcessPropertyBundleID)
     let pid = ids(process, kAudioProcessPropertyPID).first ?? 0
-    if !(bundle.localizedCaseInsensitiveContains("facetime") || bundle.contains("FaceTimeAgent") || bundle.contains("avconfer") || CommandLine.arguments.dropFirst().contains(String(pid))) { continue }
+    if !(bundle.localizedCaseInsensitiveContains("facetime") || bundle.contains("facetime-ai-agent") || bundle.contains("avconfer") || CommandLine.arguments.dropFirst().contains(String(pid))) { continue }
     let inputs = ids(process, kAudioProcessPropertyDevices, kAudioObjectPropertyScopeInput).map { text($0, kAudioObjectPropertyName) }
     let outputs = ids(process, kAudioProcessPropertyDevices, kAudioObjectPropertyScopeOutput).map { text($0, kAudioObjectPropertyName) }
     print("pid=\(pid) bundle=\(bundle) inputs=\(inputs) outputs=\(outputs) inputActive=\(ids(process, kAudioProcessPropertyIsRunningInput)) outputActive=\(ids(process, kAudioProcessPropertyIsRunningOutput))")

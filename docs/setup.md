@@ -1,5 +1,7 @@
 # Set up your FaceTime-to-Codex agent
 
+**Starting from scratch or asking an agent to install this?** Follow [the complete agent setup runbook](agent-setup.md), which includes Git, Xcode tools, Homebrew, Bun and Codex installation. This page is the shorter manual route once those prerequisites exist. For an existing installation, read [upgrade notes](upgrading.md).
+
 Run these steps on the Mac that will receive calls. Keep the checkout in a permanent location: launch agents reference it by absolute path. Do not install over another working voice bridge.
 
 ## 1. Confirm FaceTime can receive a normal call

@@ -13,6 +13,8 @@ The portable release changes paths, configuration, installer behavior and defaul
 
 Do not mistake these for a fresh-install live-call test on every Mac. Each installation still needs its own Apple account reception, privacy permissions, audio route and actual incoming-call check. Provider/account access and Apple UI behavior can vary.
 
+The agent-led onboarding path includes a pre-Bun prerequisite check and tested noninteractive configuration, including private file permissions and refusal to overwrite existing settings. Startup checks are tested against real fixture sockets for active receivers, stale sockets and non-socket collisions. These tests do not substitute for installing drivers or completing Apple/ChatGPT sign-in on a new Mac; the agent runbook requires live-call verification on that host.
+
 Release preparation also verified a native release build and self-check, TypeScript type checks, and the portable copy's real OAuth-to-Realtime greeting. A separate ephemeral diagnostic completed a real Codex terminal command and an installed documentation-plugin call, then generated spoken audio from the result. These provider checks reused the maintainer's existing login in place; no token, diagnostic session identifier or private result was included in the repository.
 
 Known issues in the original working calls:
