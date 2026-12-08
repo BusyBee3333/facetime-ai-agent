@@ -1,0 +1,41 @@
+name: Setup or calling problem
+description: Help us identify where your FaceTime-to-Codex setup stops working.
+title: "[Setup]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Check the setup and troubleshooting guides first. Do not include phone numbers, account emails, tokens, auth files, recordings, or private task content."
+  - type: dropdown
+    id: layer
+    attributes:
+      label: First failing step
+      options:
+        - FaceTime does not ring on the Mac
+        - Call rings but is not answered
+        - Call answers but audio fails
+        - OAuth or realtime diagnostic fails
+        - Voice works but Codex tasks fail
+        - Installation or startup at login fails
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: macOS, Bun, Swift and Codex versions; no personal paths.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What happened?
+      description: Expected behavior, observed behavior, whether manual FaceTime works, and a short sanitized diagnostic excerpt.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed private identities, credentials, recordings and task contents.
+          required: true

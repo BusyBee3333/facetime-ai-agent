@@ -1,0 +1,22 @@
+{
+  "retrievedAt": "2026-12-08",
+  "source": "Google Trends via apify/google-trends-scraper",
+  "region": "US",
+  "range": "today 3-m",
+  "terms": [
+    "chatgpt voice",
+    "chatgpt iphone",
+    "call chatgpt",
+    "ai calling",
+    "facetime ai"
+  ],
+  "averages": [
+    28,
+    40,
+    22,
+    18,
+    2
+  ],
+  "firstDate": "Sep 8, 2026",
+  "lastDate": "Dec 8, 2026"
+}

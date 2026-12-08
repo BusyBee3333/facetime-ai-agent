@@ -5,7 +5,7 @@ description: Set up or troubleshoot this repository's FaceTime Audio bridge to G
 
 # FaceTime Codex setup and recovery
 
-Locate the user's `facetime-ai-agent` checkout and read its README plus the relevant `docs/setup.md`, `docs/oauth.md` or `docs/troubleshooting.md`. The repository and nearest AGENTS.md are authoritative for implementation. Do not assume the author's machine, numbers, account, paths, signing identity or permissions.
+Locate the user's `facetime-ai-agent` checkout (previously `facetime-ai-agent`) and read its README plus the relevant `docs/setup.md`, `docs/oauth.md` or `docs/troubleshooting.md`. The repository and nearest AGENTS.md are authoritative for implementation. Do not assume the author's machine, numbers, account, paths, signing identity or permissions.
 
 The main route is FaceTime Audio → native authorized bridge → BlackHole → GPT Realtime using the user's Codex ChatGPT OAuth cache. Work uses the local Codex stdio app-server. Keep OAuth and Codex task integration central; do not silently substitute an API-key product or a separate chat agent.
 

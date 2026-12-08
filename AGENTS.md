@@ -1,4 +1,4 @@
-# Working on FaceTime AI Agent
+# Working on FaceTime AI Agent (FaceTimeAgent)
 
 - Use Bun for TypeScript. Run `bun run check` after code changes; native changes also need `bun run native:build` on macOS.
 - The provider-neutral bridge lives in `bridge/`; read its AGENTS.md and ADR index before native changes. Keep provider authentication and prompts in `adapter/`.
